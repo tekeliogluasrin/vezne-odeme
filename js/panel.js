@@ -2,6 +2,7 @@
 let islemler = islemleriGetir();
 let aktifFiltre = "hepsi";
 
+// durum isimleri
 const durumAdlari = {
   basarili: "Başarılı",
   reddedildi: "Reddedildi",
@@ -9,6 +10,7 @@ const durumAdlari = {
 };
 
 
+// üstteki özet kartları
 function ozetiGoster() {
   const bugunMetni = new Date().toDateString();
   let bugunToplam = 0;
@@ -36,6 +38,7 @@ function ozetiGoster() {
   document.getElementById("basariOrani").textContent = "%" + Math.round(oran);
 }
 
+// filtre arama ve sıralamaya göre listeliyor
 function islemleriListele() {
   const aranan = document.getElementById("arama").value.trim().toLocaleLowerCase("tr");
   const siralama = document.getElementById("siralama").value;
@@ -66,6 +69,7 @@ function islemleriListele() {
   yazi.textContent = gosterilecekler.length === 0 ? "Bu seçime uyan işlem yok." : gosterilecekler.length + " işlem gösteriliyor.";
 }
 
+// tablo hücresi oluşturuyor
 function hucre(baslik, icerik, sinif) {
   const td = document.createElement("td");
   td.dataset.baslik = baslik;
@@ -78,6 +82,7 @@ function hucre(baslik, icerik, sinif) {
   return td;
 }
 
+// her işlem için bir satır
 function satirOlustur(islem) {
   const tr = document.createElement("tr");
   const birim = islem.birim || "TRY";
@@ -119,6 +124,7 @@ function satirOlustur(islem) {
 }
 
 
+// iade işlemi
 function iadeEt(islemNo) {
   const islem = islemler.find(function (i) {
     return i.no === islemNo;
@@ -134,6 +140,7 @@ function iadeEt(islemNo) {
 }
 
 
+// filtre butonları
 document.getElementById("filtreler").addEventListener("click", function (olay) {
   const buton = olay.target.closest("button");
   if (!buton) return;
@@ -148,6 +155,7 @@ document.getElementById("filtreler").addEventListener("click", function (olay) {
 document.getElementById("arama").addEventListener("input", islemleriListele);
 document.getElementById("siralama").addEventListener("change", islemleriListele);
 
+// demo verileri sıfırlama
 document.getElementById("sifirlaButonu").addEventListener("click", function () {
   if (!confirm("Demo ödemelerin silinip örnek işlemlere dönülsün mü?")) return;
   localStorage.removeItem(ISLEM_ANAHTARI);

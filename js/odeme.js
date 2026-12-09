@@ -1,16 +1,19 @@
 
+// sepetteki ürünler
 const sepet = [
   { ad: "Spiralli defter, A4 kareli", adet: 3, fiyat: 89.9 },
   { ad: "Jel kalem seti, 12 renk", adet: 1, fiyat: 229 },
   { ad: "LED masa lambası", adet: 1, fiyat: 749 }
 ];
 
+// kupon kodları
 const kuponlar = {
   VEZNE10: { tur: "yuzde", deger: 10, aciklama: "%10 indirim" },
   HOSGELDIN: { tur: "tutar", deger: 100, aciklama: "100 ₺ indirim" }
 };
 
 
+// taksit seçenekleri ve vade farkı
 const taksitSecenekleri = [
   { sayi: 1, vadeFarki: 0 },
   { sayi: 2, vadeFarki: 0 },
@@ -27,6 +30,7 @@ let uygulananKupon = null;
 let secilenTaksit = 1;
 let kurlar = {};
 
+// sepet toplamını hesaplıyor indirim kargo vade farkı dahil
 function tutarlariHesapla() {
   let araToplam = 0;
   for (const urun of sepet) {
@@ -54,10 +58,12 @@ function tutarlariHesapla() {
   return { araToplam, indirim, kargo, toplam, odenecek };
 }
 
+// seçili para birimi
 function secilenParaBirimi() {
   return document.getElementById("paraBirimi").value;
 }
 
+// tl yi seçilen dövize çeviriyor
 function cevir(tutarTL) {
   const birim = secilenParaBirimi();
   if (birim === "TRY") return tutarTL;
@@ -65,6 +71,7 @@ function cevir(tutarTL) {
 }
 
 
+// sepeti ekrana basıyor
 function sepetiGoster() {
   const liste = document.getElementById("sepetListesi");
   liste.innerHTML = "";
@@ -80,6 +87,7 @@ function sepetiGoster() {
   });
 }
 
+// toplam kısmını güncelliyor
 function toplamlariGoster() {
   const t = tutarlariHesapla();
   const birim = secilenParaBirimi();
@@ -108,6 +116,7 @@ function toplamlariGoster() {
   document.getElementById("odeButonu").textContent = paraYaz(cevir(t.odenecek), birim) + " öde";
 }
 
+// taksitleri gösteriyor dövizde taksit yok
 function taksitleriGoster() {
   const alan = document.getElementById("taksitAlani");
   const liste = document.getElementById("taksitListesi");
@@ -150,12 +159,14 @@ function taksitleriGoster() {
   alan.classList.remove("gizli");
 }
 
+// her şeyi tekrar hesaplayıp yeniliyor
 function hepsiniGuncelle() {
   taksitleriGoster();
   toplamlariGoster();
 }
 
 
+// kupon kontrolü
 document.getElementById("kuponFormu").addEventListener("submit", function (olay) {
   olay.preventDefault();
   const kod = document.getElementById("kupon").value.trim().toUpperCase();
@@ -182,6 +193,7 @@ document.getElementById("kupon").addEventListener("input", function () {
 });
 
 
+// api den döviz kurlarını çekiyor
 async function kurlariGetir() {
   const bilgi = document.getElementById("kurBilgisi");
 
@@ -212,12 +224,14 @@ async function kurlariGetir() {
 
 document.getElementById("paraBirimi").addEventListener("change", hepsiniGuncelle);
 
+// kart numarasından markayı buluyor
 function kartMarkasiBul(numara) {
   if (numara.startsWith("9792")) return "Troy";
   if (numara.startsWith("4")) return "Visa";
   if (/^5[1-5]/.test(numara) || /^2[2-7]/.test(numara)) return "Mastercard";
   return "";
 }
+// luhn ile kart numarası kontrolü
 function luhnKontrol(numara) {
   let toplam = 0;
   let ikiyleCarp = false;
@@ -235,6 +249,7 @@ function luhnKontrol(numara) {
   return toplam % 10 === 0;
 }
 
+// kart numarasına otomatik boşluk koyuyor
 document.getElementById("kartNo").addEventListener("input", function () {
   const rakamlar = this.value.replace(/\D/g, "").slice(0, 16);
   const gruplar = rakamlar.match(/.{1,4}/g) || [];
@@ -244,6 +259,7 @@ document.getElementById("kartNo").addEventListener("input", function () {
   hataGoster("kartNo", "");
 });
 
+// skt ye otomatik slash ekliyor
 document.getElementById("sonKullanma").addEventListener("input", function (olay) {
   let rakamlar = this.value.replace(/\D/g, "").slice(0, 4);
   if (rakamlar.length > 2 || (rakamlar.length === 2 && olay.inputType !== "deleteContentBackward")) {
@@ -253,6 +269,7 @@ document.getElementById("sonKullanma").addEventListener("input", function (olay)
   hataGoster("sonKullanma", "");
 });
 
+// cvv ye sadece rakam
 document.getElementById("cvv").addEventListener("input", function () {
   this.value = this.value.replace(/\D/g, "");
   hataGoster("cvv", "");
@@ -262,6 +279,7 @@ document.getElementById("kartSahibi").addEventListener("input", function () {
   hataGoster("kartSahibi", "");
 });
 
+// kart bilgilerini kontrol ediyor
 function kartFormunuKontrolEt() {
   const sahip = document.getElementById("kartSahibi").value.trim();
   const numara = document.getElementById("kartNo").value.replace(/\s/g, "");
@@ -337,10 +355,12 @@ function kartFormunuKontrolEt() {
 }
 
 
+// rastgele işlem no
 function yeniIslemNumarasi() {
   return "VZ-" + String(Date.now()).slice(-8);
 }
 
+// ödemeyi kaydediyor kartın sadece son 4 hanesi tutuluyor
 function islemiKaydet(durum) {
   const t = tutarlariHesapla();
   const numara = document.getElementById("kartNo").value.replace(/\s/g, "");
@@ -364,6 +384,7 @@ function islemiKaydet(durum) {
   return islem;
 }
 
+// ödeme sonrası makbuz
 function makbuzuGoster(islem) {
   const bilgiler = [
     ["İşlem no", islem.no],
@@ -388,6 +409,7 @@ function makbuzuGoster(islem) {
   document.getElementById("makbuz").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+// ödeme butonu
 document.getElementById("odemeFormu").addEventListener("submit", function (olay) {
   olay.preventDefault();
   const mesaj = document.getElementById("odemeMesaji");
@@ -405,6 +427,7 @@ document.getElementById("odemeFormu").addEventListener("submit", function (olay)
   buton.classList.add("yukleniyor");
   buton.textContent = "İşleniyor...";
 
+  // banka bekleme efekti
   setTimeout(function () {
     buton.disabled = false;
     buton.classList.remove("yukleniyor");

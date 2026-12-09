@@ -1,4 +1,5 @@
 
+// paket bilgileri
 const paketler = [
   {
     ad: "Başlangıç",
@@ -29,6 +30,7 @@ const paketler = [
 
 let secilenDonem = "aylik";
 
+// yıllıkta 2 ay bedava oluyor ona göre aylık fiyat
 function aylikKarsilik(paket) {
   if (secilenDonem === "yillik") {
     return (paket.aylikUcret * 10) / 12;
@@ -36,6 +38,7 @@ function aylikKarsilik(paket) {
   return paket.aylikUcret;
 }
 
+// paket kartlarını oluşturuyor
 function paketleriGoster() {
   const kutu = document.getElementById("paketler");
   kutu.innerHTML = "";
@@ -75,6 +78,7 @@ function paketleriGoster() {
   });
 }
 
+// aylık yıllık seçimi
 document.getElementById("donemSecimi").addEventListener("click", function (olay) {
   const buton = olay.target.closest("button");
   if (!buton) return;
@@ -93,6 +97,7 @@ document.getElementById("donemSecimi").addEventListener("click", function (olay)
 });
 
 
+// paketin aylık toplam maliyeti
 function maliyetHesapla(paket, ciro, islemSayisi) {
   const sabit = aylikKarsilik(paket);
   const komisyon = (ciro * paket.oran) / 100;
@@ -109,6 +114,7 @@ function maliyetHesapla(paket, ciro, islemSayisi) {
   };
 }
 
+// hesaplayıcı form kontrolü
 function formuKontrolEt() {
   const ciro = Number(document.getElementById("ciro").value);
   const islemSayisi = Number(document.getElementById("islemSayisi").value);
@@ -140,6 +146,7 @@ function formuKontrolEt() {
   return gecerli;
 }
 
+// paketleri karşılaştırıp en uygununu buluyor
 function hesapla() {
   const ciro = Number(document.getElementById("ciro").value);
   const islemSayisi = Number(document.getElementById("islemSayisi").value);
@@ -189,6 +196,7 @@ function hesapla() {
     "</strong>; " + enPahali.ad + " paketine göre ayda " + paraYaz(fark) + " daha az ödersin.";
 }
 
+// hesapla butonu
 document.getElementById("hesapFormu").addEventListener("submit", function (olay) {
   olay.preventDefault();
   if (formuKontrolEt()) {

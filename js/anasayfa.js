@@ -1,3 +1,4 @@
+// sss soruları
 const sorular = [
   {
     soru: "Şahıs şirketiyim, başvurabilir miyim?",
@@ -21,6 +22,7 @@ const sorular = [
   }
 ];
 
+// soruları basıyor tıklayınca cevap açılıyor
 function sorulariGoster() {
   const kutu = document.getElementById("sssListesi");
 

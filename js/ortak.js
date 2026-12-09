@@ -1,6 +1,7 @@
 
 const ISLEM_ANAHTARI = "vezneIslemler";
 
+// sayıyı tl formatına çeviriyor
 function paraYaz(tutar, birim) {
   return tutar.toLocaleString("tr-TR", {
     style: "currency",
@@ -8,6 +9,7 @@ function paraYaz(tutar, birim) {
   });
 }
 
+// tarihi okunur hale getiriyor
 function tarihYaz(isoMetin) {
   const tarih = new Date(isoMetin);
   return tarih.toLocaleString("tr-TR", {
@@ -19,6 +21,7 @@ function tarihYaz(isoMetin) {
   });
 }
 
+// örnek işlemler için geçmiş tarih üretiyor
 function oncekiZaman(gun, saat) {
   const tarih = new Date();
   tarih.setDate(tarih.getDate() - gun);
@@ -27,6 +30,7 @@ function oncekiZaman(gun, saat) {
 
 }
 
+// panel boş görünmesin diye örnek işlemler
 function ornekIslemler() {
   return [
     { no: "VZ-48210375", tarih: oncekiZaman(0, 10), musteri: "Elif Kaya", tutar: 1249.9, marka: "Visa", son4: "4242", taksit: 1, durum: "basarili" },
@@ -39,6 +43,7 @@ function ornekIslemler() {
   ];
 }
 
+// localstorage dan işlemleri alıyor yoksa örnekleri koyuyor
 function islemleriGetir() {
   const veri = localStorage.getItem(ISLEM_ANAHTARI);
 
@@ -56,10 +61,12 @@ function islemleriGetir() {
   }
 }
 
+// işlemleri localstorage a kaydediyor
 function islemleriKaydet(liste) {
   localStorage.setItem(ISLEM_ANAHTARI, JSON.stringify(liste));
 }
 
+// hata mesajını alanın altına yazıyor
 function hataGoster(alanId, mesaj) {
   const hataYeri = document.getElementById(alanId + "Hata");
   if (hataYeri) {
@@ -71,12 +78,14 @@ function hataGoster(alanId, mesaj) {
 const menuButonu = document.getElementById("menuButonu");
 const anaMenu = document.getElementById("anaMenu");
 
+// mobilde menüyü aç kapa
 menuButonu.addEventListener("click", function () {
   const acikMi = anaMenu.classList.toggle("acik");
   menuButonu.setAttribute("aria-expanded", acikMi);
 });
 
 
+// scroll yaptıkça kartlar beliriyor
 document.addEventListener("DOMContentLoaded", function () {
   const ogeler = document.querySelectorAll(
     ".giris-ic > *, .sayfa-basligi, .bolum h2, .izgara-3 > .kart, .adimlar li, .sss-madde, " +

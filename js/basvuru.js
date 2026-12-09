@@ -1,3 +1,4 @@
+// form alanlarının kontrol kuralları
 const kurallar = [
   {
     alan: "firma",
@@ -58,6 +59,7 @@ const kurallar = [
   }
 ];
 
+// tüm alanları kontrol edip hata sayısını dönüyor
 function formuKontrolEt() {
   let hataSayisi = 0;
 
@@ -78,6 +80,7 @@ function formuKontrolEt() {
   return hataSayisi;
 }
 
+// başvuru gönderme
 document.getElementById("basvuruFormu").addEventListener("submit", function (olay) {
   olay.preventDefault();
   const mesaj = document.getElementById("basvuruMesaji");
@@ -107,6 +110,7 @@ document.getElementById("basvuruFormu").addEventListener("submit", function (ola
 });
 
 
+// yazmaya başlayınca hatayı kaldırıyor
 kurallar.forEach(function (kural) {
   document.getElementById(kural.alan).addEventListener("input", function () {
     hataGoster(kural.alan, "");
@@ -117,6 +121,7 @@ document.getElementById("kvkk").addEventListener("change", function () {
   document.getElementById("kvkkHata").textContent = "";
 });
 
+// karakter sayacı
 document.getElementById("not").addEventListener("input", function () {
   document.getElementById("notSayac").textContent = this.value.length + " / 500";
 });
