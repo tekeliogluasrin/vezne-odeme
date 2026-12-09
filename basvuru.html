@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vezne üye işyeri başvuru formu.">
+  <title>Üye işyeri başvurusu - Vezne</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="kapsayici ust-ic">
+      <a href="index.html" class="logo">Vezne</a>
+      <button id="menuButonu" class="buton-ikincil menu-butonu" type="button" aria-expanded="false" aria-controls="anaMenu">Menü</button>
+      <nav id="anaMenu" class="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="fiyatlandirma.html">Fiyatlandırma</a></li>
+          <li><a href="odeme.html">Demo ödeme</a></li>
+          <li><a href="panel.html">İşyeri paneli</a></li>
+        </ul>
+        <a href="basvuru.html" class="buton" aria-current="page">Başvur</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kapsayici">
+    <section class="sayfa-basligi">
+      <h1>Üye işyeri başvurusu</h1>
+      <p>Formu doldur, ekibimiz 1-2 iş günü içinde seninle iletişime geçsin. Bu bir öğrenci projesi olduğu için form bir yere gönderilmez.</p>
+    </section>
+
+    <div class="basvuru-duzeni">
+      <section class="kart">
+        <form id="basvuruFormu" novalidate>
+          <h2>Firma bilgileri</h2>
+          <div class="alan">
+            <label for="firma">Firma unvanı</label>
+            <input type="text" id="firma" autocomplete="organization">
+            <span class="hata" id="firmaHata"></span>
+          </div>
+
+          <div class="satir">
+            <div class="alan">
+              <label for="vergiNo">Vergi numarası</label>
+              <input type="text" id="vergiNo" inputmode="numeric" maxlength="11" placeholder="Şahıs şirketinde TC no">
+              <span class="hata" id="vergiNoHata"></span>
+            </div>
+            <div class="alan">
+              <label for="sektor">Sektör</label>
+              <select id="sektor">
+                <option value="">Seç</option>
+                <option>Perakende / e-ticaret</option>
+                <option>Yeme içme</option>
+                <option>Eğitim ve kurs</option>
+                <option>Turizm ve konaklama</option>
+                <option>Hizmet</option>
+                <option>Diğer</option>
+              </select>
+              <span class="hata" id="sektorHata"></span>
+            </div>
+          </div>
+
+          <div class="satir">
+            <div class="alan">
+              <label for="paket">Paket</label>
+              <select id="paket">
+                <option>Başlangıç</option>
+                <option>İşletme</option>
+                <option>Kurumsal</option>
+              </select>
+            </div>
+            <div class="alan">
+              <label for="website">Web sitesi (varsa)</label>
+              <input type="url" id="website" placeholder="https://" autocomplete="url">
+              <span class="hata" id="websiteHata"></span>
+            </div>
+          </div>
+
+          <h2>Yetkili kişi</h2>
+          <div class="alan">
+            <label for="yetkili">Ad soyad</label>
+            <input type="text" id="yetkili" autocomplete="name">
+            <span class="hata" id="yetkiliHata"></span>
+          </div>
+
+          <div class="satir">
+            <div class="alan">
+              <label for="eposta">E-posta</label>
+              <input type="email" id="eposta" autocomplete="email">
+              <span class="hata" id="epostaHata"></span>
+            </div>
+            <div class="alan">
+              <label for="telefon">Cep telefonu</label>
+              <input type="tel" id="telefon" placeholder="05xx xxx xx xx" autocomplete="tel">
+              <span class="hata" id="telefonHata"></span>
+            </div>
+          </div>
+
+          <div class="alan">
+            <label for="not">Eklemek istediğin bir not (isteğe bağlı)</label>
+            <textarea id="not" rows="3" maxlength="500"></textarea>
+            <span class="soluk kucuk" id="notSayac">0 / 500</span>
+          </div>
+
+          <div class="alan">
+            <label class="onay" for="kvkk">
+              <input type="checkbox" id="kvkk">
+              <span>Bilgilerimin başvurumu değerlendirmek için işlenmesini kabul ediyorum.</span>
+            </label>
+            <span class="hata" id="kvkkHata"></span>
+          </div>
+
+          <button type="submit" class="buton">Başvuruyu gönder</button>
+          <p id="basvuruMesaji" class="mesaj" role="status"></p>
+        </form>
+      </section>
+
+      <aside class="kart">
+        <h2>Hazırlaman gerekenler</h2>
+        <ul>
+          <li>Vergi levhası</li>
+          <li>İmza sirküleri</li>
+          <li>Şirket adına açılmış banka hesabının IBAN'ı</li>
+          <li>Yetkilinin kimlik fotokopisi</li>
+        </ul>
+        <p class="soluk kucuk" style="margin-top: 1rem">Belgeleri başvurun onaylandıktan sonra panelden yükleyeceksin.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="alt">
+    <div class="kapsayici">
+      <div class="alt-ic">
+        <div>
+          <strong>Vezne Ödeme Hizmetleri</strong>
+          <p>İşletmeler için online tahsilat altyapısı.</p>
+        </div>
+        <ul>
+          <li><a href="fiyatlandirma.html">Fiyatlandırma</a></li>
+          <li><a href="odeme.html">Demo ödeme</a></li>
+          <li><a href="panel.html">İşyeri paneli</a></li>
+          <li><a href="basvuru.html">Başvuru</a></li>
+        </ul>
+        <ul>
+          <li>destek@vezne.example</li>
+          <li>Hafta içi 09.00 - 18.00</li>
+        </ul>
+      </div>
+      <p class="alt-not">Bu site Asrın Tekelioğlu'nun Web Programlama dersi için hazırladığı bir öğrenci projesidir. Vezne gerçek bir şirket değildir ve sitede gerçek ödeme alınmaz.</p>
+    </div>
+  </footer>
+
+  <script src="js/ortak.js"></script>
+  <script src="js/basvuru.js"></script>
+</body>
+</html>

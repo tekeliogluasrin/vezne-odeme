@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vezne paketleri ve komisyon oranları. Aylık cironu girip hangi paketin sana uygun olduğunu hesapla.">
+  <title>Fiyatlandırma - Vezne</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="kapsayici ust-ic">
+      <a href="index.html" class="logo">Vezne</a>
+      <button id="menuButonu" class="buton-ikincil menu-butonu" type="button" aria-expanded="false" aria-controls="anaMenu">Menü</button>
+      <nav id="anaMenu" class="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="fiyatlandirma.html" class="aktif" aria-current="page">Fiyatlandırma</a></li>
+          <li><a href="odeme.html">Demo ödeme</a></li>
+          <li><a href="panel.html">İşyeri paneli</a></li>
+        </ul>
+        <a href="basvuru.html" class="buton">Başvur</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kapsayici">
+    <section class="sayfa-basligi">
+      <h1>Fiyatlandırma</h1>
+      <p>Kurulum ücreti ve taahhüt yok. Aylık ücretli paketlerde komisyon oranı düşer, yani işlem hacmin arttıkça daha az ödersin.</p>
+    </section>
+
+    <section aria-labelledby="paketBaslik">
+      <h2 id="paketBaslik" class="gizli-baslik">Paketler</h2>
+      <div class="donem-secimi" id="donemSecimi">
+        <button type="button" class="buton-ikincil secili" data-donem="aylik">Aylık ödeme</button>
+        <button type="button" class="buton-ikincil" data-donem="yillik">Yıllık ödeme (2 ay bizden)</button>
+      </div>
+      <div class="izgara-3" id="paketler"></div>
+      <p class="soluk kucuk">Fiyatlara KDV dahil değildir. Komisyon ve işlem ücreti sadece başarılı işlemlerden alınır.</p>
+    </section>
+
+    <section class="bolum" id="hesaplayici">
+      <h2>Komisyon hesaplayıcı</h2>
+      <p class="soluk">Bir aylık tahmini satışını yaz, üç paketin sana toplam maliyetini görelim.</p>
+
+      <div class="hesaplayici">
+        <form id="hesapFormu" class="kart" novalidate>
+          <div class="alan">
+            <label for="ciro">Aylık ciro (₺)</label>
+            <input type="number" id="ciro" min="1" step="any" inputmode="decimal" placeholder="Örn: 150000">
+            <span class="hata" id="ciroHata"></span>
+          </div>
+          <div class="alan">
+            <label for="islemSayisi">Aylık işlem sayısı</label>
+            <input type="number" id="islemSayisi" min="1" step="1" inputmode="numeric" placeholder="Örn: 400">
+            <span class="hata" id="islemSayisiHata"></span>
+          </div>
+          <button type="submit" class="buton buton-genis">Hesapla</button>
+        </form>
+
+        <div>
+          <p id="hesapOzet" class="soluk">Sonuçlar burada görünecek.</p>
+          <div class="tablo-kutusu">
+            <table id="hesapTablosu" class="gizli">
+              <thead>
+                <tr>
+                  <th>Paket</th>
+                  <th class="sayi">Aylık ücret</th>
+                  <th class="sayi">Komisyon</th>
+                  <th class="sayi">İşlem ücreti</th>
+                  <th class="sayi">Toplam maliyet</th>
+                  <th class="sayi">Hesabına geçen</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="kapsayici">
+      <div class="alt-ic">
+        <div>
+          <strong>Vezne Ödeme Hizmetleri</strong>
+          <p>İşletmeler için online tahsilat altyapısı.</p>
+        </div>
+        <ul>
+          <li><a href="fiyatlandirma.html">Fiyatlandırma</a></li>
+          <li><a href="odeme.html">Demo ödeme</a></li>
+          <li><a href="panel.html">İşyeri paneli</a></li>
+          <li><a href="basvuru.html">Başvuru</a></li>
+        </ul>
+        <ul>
+          <li>destek@vezne.example</li>
+          <li>Hafta içi 09.00 - 18.00</li>
+        </ul>
+      </div>
+      <p class="alt-not">Bu site Asrın Tekelioğlu'nun Web Programlama dersi için hazırladığı bir öğrenci projesidir. Vezne gerçek bir şirket değildir ve sitede gerçek ödeme alınmaz.</p>
+    </div>
+  </footer>
+
+  <script src="js/ortak.js"></script>
+  <script src="js/fiyatlandirma.js"></script>
+</body>
+</html>

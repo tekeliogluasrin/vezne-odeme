@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vezne üye işyeri paneli demosu: işlemleri listele, filtrele, iade et.">
+  <title>İşyeri paneli - Vezne</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="kapsayici ust-ic">
+      <a href="index.html" class="logo">Vezne</a>
+      <button id="menuButonu" class="buton-ikincil menu-butonu" type="button" aria-expanded="false" aria-controls="anaMenu">Menü</button>
+      <nav id="anaMenu" class="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="fiyatlandirma.html">Fiyatlandırma</a></li>
+          <li><a href="odeme.html">Demo ödeme</a></li>
+          <li><a href="panel.html" class="aktif" aria-current="page">İşyeri paneli</a></li>
+        </ul>
+        <a href="basvuru.html" class="buton">Başvur</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="demo-uyarisi">
+    <div class="kapsayici">
+      <p><strong>Demo panel.</strong> Örnek işlemler ve demo ödeme sayfasında yaptığın ödemeler burada görünür. Veriler sadece bu tarayıcıda saklanır.</p>
+    </div>
+  </div>
+
+  <main class="kapsayici">
+    <section class="sayfa-basligi">
+      <h1>Kuzey Kırtasiye · İşyeri paneli</h1>
+      <p>Gelen ödemeleri takip et, gerekirse iade yap.</p>
+    </section>
+
+    <section aria-label="Özet">
+      <div class="ozet-kartlari">
+        <div class="kart"><strong id="bugunTutar">0</strong><span>bugünkü tahsilat</span></div>
+        <div class="kart"><strong id="toplamTutar">0</strong><span>toplam başarılı</span></div>
+        <div class="kart"><strong id="islemSayisi">0</strong><span>işlem</span></div>
+        <div class="kart"><strong id="basariOrani">%0</strong><span>başarı oranı</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="islemBaslik">
+      <h2 id="islemBaslik">İşlemler</h2>
+
+      <div class="arac-cubugu">
+        <div class="filtreler" id="filtreler">
+          <button type="button" class="buton-ikincil secili" data-filtre="hepsi">Hepsi</button>
+          <button type="button" class="buton-ikincil" data-filtre="basarili">Başarılı</button>
+          <button type="button" class="buton-ikincil" data-filtre="reddedildi">Reddedilen</button>
+          <button type="button" class="buton-ikincil" data-filtre="iade">İade</button>
+        </div>
+      </div>
+
+      <div class="arac-cubugu">
+        <div class="arama">
+          <label for="arama">Ara</label>
+          <input type="search" id="arama" placeholder="Müşteri adı veya işlem no">
+        </div>
+        <div>
+          <label for="siralama">Sırala</label>
+          <select id="siralama">
+            <option value="yeni">En yeni</option>
+            <option value="eski">En eski</option>
+            <option value="yuksek">Tutar (yüksekten)</option>
+            <option value="dusuk">Tutar (düşükten)</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="sonucYazisi" class="soluk"></p>
+      <div class="tablo-kutusu">
+        <table class="islem-tablosu">
+          <thead>
+            <tr>
+              <th>İşlem no</th>
+              <th>Tarih</th>
+              <th>Müşteri</th>
+              <th>Kart</th>
+              <th class="sayi">Tutar</th>
+              <th>Durum</th>
+              <th><span class="gizli-baslik">İşlem</span></th>
+            </tr>
+          </thead>
+          <tbody id="islemListesi"></tbody>
+        </table>
+      </div>
+
+      <p><button type="button" class="buton-ikincil" id="sifirlaButonu">Demo verilerini sıfırla</button></p>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="kapsayici">
+      <div class="alt-ic">
+        <div>
+          <strong>Vezne Ödeme Hizmetleri</strong>
+          <p>İşletmeler için online tahsilat altyapısı.</p>
+        </div>
+        <ul>
+          <li><a href="fiyatlandirma.html">Fiyatlandırma</a></li>
+          <li><a href="odeme.html">Demo ödeme</a></li>
+          <li><a href="panel.html">İşyeri paneli</a></li>
+          <li><a href="basvuru.html">Başvuru</a></li>
+        </ul>
+        <ul>
+          <li>destek@vezne.example</li>
+          <li>Hafta içi 09.00 - 18.00</li>
+        </ul>
+      </div>
+      <p class="alt-not">Bu site Asrın Tekelioğlu'nun Web Programlama dersi için hazırladığı bir öğrenci projesidir. Vezne gerçek bir şirket değildir ve sitede gerçek ödeme alınmaz.</p>
+    </div>
+  </footer>
+
+  <script src="js/ortak.js"></script>
+  <script src="js/panel.js"></script>
+</body>
+</html>

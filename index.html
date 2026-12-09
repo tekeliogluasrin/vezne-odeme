@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vezne, işletmelerin web sitesinden ve ödeme linkiyle kartlı ödeme almasını sağlayan bir ödeme altyapısıdır (öğrenci projesi).">
+  <title>Vezne - İşletmeler için online ödeme altyapısı</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="kapsayici ust-ic">
+      <a href="index.html" class="logo">Vezne</a>
+      <button id="menuButonu" class="buton-ikincil menu-butonu" type="button" aria-expanded="false" aria-controls="anaMenu">Menü</button>
+      <nav id="anaMenu" class="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html" class="aktif" aria-current="page">Ana sayfa</a></li>
+          <li><a href="fiyatlandirma.html">Fiyatlandırma</a></li>
+          <li><a href="odeme.html">Demo ödeme</a></li>
+          <li><a href="panel.html">İşyeri paneli</a></li>
+        </ul>
+        <a href="basvuru.html" class="buton">Başvur</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="giris">
+      <div class="kapsayici giris-ic">
+        <div>
+          <span class="ust-yazi">Online tahsilat altyapısı</span>
+          <h1>İşletmen için kartla ödeme almanın kolay yolu</h1>
+          <p>Vezne, web sitene ya da müşterine gönderdiğin bir bağlantıya kartla ödeme ekler. Kurulum ücreti yok, yalnızca başarılı işlemlerden komisyon alınır.</p>
+          <div class="giris-butonlari">
+            <a href="basvuru.html" class="buton">Üye işyeri başvurusu</a>
+            <a href="odeme.html" class="buton-ikincil">Demo ödemeyi dene</a>
+          </div>
+        </div>
+
+        <div class="ornek-fis" aria-label="Örnek işlem özeti">
+          <p class="soluk kucuk">Kuzey Kırtasiye · Sipariş #1043</p>
+          <div class="satir-bilgi"><span>Tutar</span><strong>1.249,90 ₺</strong></div>
+          <div class="satir-bilgi"><span>Kart</span><span>Visa •••• 4242</span></div>
+          <div class="satir-bilgi"><span>Taksit</span><span>Peşin</span></div>
+          <div class="satir-bilgi"><span>Hesaba geçiş</span><span>Ertesi iş günü</span></div>
+          <div class="satir-bilgi"><span>Durum</span><span class="durum-etiketi basarili">Başarılı</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolum">
+      <div class="kapsayici">
+        <h2>Neler sunuyoruz</h2>
+        <p class="soluk">Siten olsun ya da olmasın, işine uyan yöntemi seçebilirsin.</p>
+        <div class="izgara-3">
+          <article class="kart hizmet">
+            <span class="ust-yazi">Web sitesi</span>
+            <h3>Sanal POS</h3>
+            <p>Sitene eklediğin ödeme sayfası. 3D Secure doğrulaması, taksit seçenekleri ve kayıtlı kartla tek tıkla ödeme.</p>
+          </article>
+          <article class="kart hizmet">
+            <span class="ust-yazi">Siten yoksa</span>
+            <h3>Ödeme linki</h3>
+            <p>Tutarı yaz, bağlantıyı oluştur ve müşterine mesajla ya da e-postayla gönder. Müşteri bağlantıya tıklayıp öder.</p>
+          </article>
+          <article class="kart hizmet">
+            <span class="ust-yazi">Düzenli ödemeler</span>
+            <h3>Abonelik tahsilatı</h3>
+            <p>Üyelik, kurs ya da kira gibi her ay tekrar eden ödemeleri müşterinin onayladığı karttan otomatik çeker.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolum bolum-gri">
+      <div class="kapsayici">
+        <h2>Nasıl başlarsın</h2>
+        <ol class="adimlar">
+          <li>
+            <h3>Başvurunu gönder</h3>
+            <p>Firma bilgilerini ve vergi numaranı başvuru formuna yaz. Birkaç dakika sürer.</p>
+          </li>
+          <li>
+            <h3>Belgelerin onaylansın</h3>
+            <p>Ekibimiz vergi levhanı ve imza sirkülerini kontrol eder. Genelde 1-2 iş günü sürer.</p>
+          </li>
+          <li>
+            <h3>Ödeme almaya başla</h3>
+            <p>Sana verilen anahtarlarla sitene entegre et ya da panelden ilk ödeme linkini oluştur.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="bolum">
+      <div class="kapsayici">
+        <h2>Sık sorulan sorular</h2>
+        <div id="sssListesi"></div>
+      </div>
+    </section>
+
+    <section class="bolum bolum-gri">
+      <div class="kapsayici cagri">
+        <div>
+          <h2>Ne kadar ödersin?</h2>
+          <p class="soluk">Aylık cironu ve işlem sayını yaz, üç paketin maliyetini karşılaştır.</p>
+        </div>
+        <a href="fiyatlandirma.html#hesaplayici" class="buton">Komisyon hesaplayıcı</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="kapsayici">
+      <div class="alt-ic">
+        <div>
+          <strong>Vezne Ödeme Hizmetleri</strong>
+          <p>İşletmeler için online tahsilat altyapısı.</p>
+        </div>
+        <ul>
+          <li><a href="fiyatlandirma.html">Fiyatlandırma</a></li>
+          <li><a href="odeme.html">Demo ödeme</a></li>
+          <li><a href="panel.html">İşyeri paneli</a></li>
+          <li><a href="basvuru.html">Başvuru</a></li>
+        </ul>
+        <ul>
+          <li>destek@vezne.example</li>
+          <li>Hafta içi 09.00 - 18.00</li>
+        </ul>
+      </div>
+      <p class="alt-not">Bu site Asrın Tekelioğlu'nun Web Programlama dersi için hazırladığı bir öğrenci projesidir. Vezne gerçek bir şirket değildir ve sitede gerçek ödeme alınmaz.</p>
+    </div>
+  </footer>
+
+  <script src="js/ortak.js"></script>
+  <script src="js/anasayfa.js"></script>
+</body>
+</html>

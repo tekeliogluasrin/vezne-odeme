@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vezne ödeme sayfasının çalışan demosu. Test kartlarıyla ödeme akışını deneyebilirsin.">
+  <title>Demo ödeme - Vezne</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="kapsayici ust-ic">
+      <a href="index.html" class="logo">Vezne</a>
+      <button id="menuButonu" class="buton-ikincil menu-butonu" type="button" aria-expanded="false" aria-controls="anaMenu">Menü</button>
+      <nav id="anaMenu" class="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="fiyatlandirma.html">Fiyatlandırma</a></li>
+          <li><a href="odeme.html" class="aktif" aria-current="page">Demo ödeme</a></li>
+          <li><a href="panel.html">İşyeri paneli</a></li>
+        </ul>
+        <a href="basvuru.html" class="buton">Başvur</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="demo-uyarisi">
+    <div class="kapsayici">
+      <p><strong>Bu bir demo sayfasıdır.</strong> Gerçek kart bilgisi girme, aşağıdaki test kartlarını kullan. Girilen bilgiler hiçbir yere gönderilmez.</p>
+    </div>
+  </div>
+
+  <main class="kapsayici">
+    <section class="sayfa-basligi">
+      <h1>Demo ödeme</h1>
+      <p>Kurgusal bir kırtasiye mağazasının müşterisi olduğunu düşün. Vezne ile ödeme alan bir sitede müşterinin gördüğü ekran böyle.</p>
+    </section>
+
+    <div class="odeme-duzeni">
+      <section class="kart" aria-labelledby="ozetBaslik">
+        <h2 id="ozetBaslik">Sipariş özeti</h2>
+        <p class="soluk kucuk">Kuzey Kırtasiye · Sipariş #1044</p>
+        <ul id="sepetListesi" class="sepet-listesi"></ul>
+
+        <form id="kuponFormu" class="alan" novalidate>
+          <label for="kupon">İndirim kodu</label>
+          <div class="kupon">
+            <input type="text" id="kupon" placeholder="Örn: VEZNE10" autocomplete="off">
+            <button type="submit" class="buton-ikincil">Uygula</button>
+          </div>
+          <span class="hata" id="kuponHata"></span>
+        </form>
+
+        <div class="alan">
+          <label for="paraBirimi">Ödeme para birimi</label>
+          <select id="paraBirimi">
+            <option value="TRY">Türk lirası (₺)</option>
+            <option value="USD" disabled>ABD doları ($) - kur yükleniyor</option>
+            <option value="EUR" disabled>Euro (€) - kur yükleniyor</option>
+          </select>
+          <span class="soluk kucuk" id="kurBilgisi"></span>
+        </div>
+
+        <div class="toplamlar" id="toplamlar"></div>
+      </section>
+
+      <section class="kart" aria-labelledby="kartBaslik">
+        <div id="odemeAlani">
+          <h2 id="kartBaslik">Kart bilgileri</h2>
+          <form id="odemeFormu" novalidate>
+            <div class="alan">
+              <label for="kartSahibi">Kart üzerindeki ad soyad</label>
+              <input type="text" id="kartSahibi" autocomplete="off">
+              <span class="hata" id="kartSahibiHata"></span>
+            </div>
+
+            <div class="alan kart-numarasi">
+              <label for="kartNo">Kart numarası</label>
+              <input type="text" id="kartNo" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off">
+              <span class="kart-markasi" id="kartMarkasi"></span>
+              <span class="hata" id="kartNoHata"></span>
+            </div>
+
+            <div class="satir">
+              <div class="alan">
+                <label for="sonKullanma">Son kullanma (AA/YY)</label>
+                <input type="text" id="sonKullanma" inputmode="numeric" maxlength="5" placeholder="12/28" autocomplete="off">
+                <span class="hata" id="sonKullanmaHata"></span>
+              </div>
+              <div class="alan">
+                <label for="cvv">Güvenlik kodu (CVV)</label>
+                <input type="password" id="cvv" inputmode="numeric" maxlength="3" placeholder="•••" autocomplete="off">
+                <span class="hata" id="cvvHata"></span>
+              </div>
+            </div>
+
+            <fieldset class="taksitler" id="taksitAlani">
+              <legend>Taksit seçenekleri</legend>
+              <div id="taksitListesi"></div>
+            </fieldset>
+
+            <button type="submit" class="buton buton-genis" id="odeButonu">Öde</button>
+            <p id="odemeMesaji" class="mesaj" role="alert"></p>
+          </form>
+
+          <h3 class="kucuk" style="margin-top: 1.25rem">Test kartları</h3>
+          <ul class="test-kartlari">
+            <li><code>4242 4242 4242 4242</code> Visa, ödeme başarılı</li>
+            <li><code>5555 5555 5555 4444</code> Mastercard, ödeme başarılı</li>
+            <li><code>9792 0000 0000 0011</code> Troy, ödeme başarılı</li>
+            <li><code>4000 0000 0000 0002</code> Visa, banka reddeder (yetersiz bakiye)</li>
+          </ul>
+          <p class="soluk kucuk">Son kullanma tarihi gelecekte bir tarih, CVV herhangi 3 rakam olabilir.</p>
+        </div>
+
+        <div id="makbuz" class="makbuz gizli" role="status">
+          <svg class="onay-ikonu" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="24"></circle>
+            <path d="M15 27l7 7 15-15"></path>
+          </svg>
+          <span class="durum-etiketi basarili">Ödeme başarılı</span>
+          <h2 style="margin-top: 0.75rem">Teşekkürler, ödemen alındı</h2>
+          <dl id="makbuzBilgileri"></dl>
+          <p class="soluk kucuk">Gerçek bir sitede bu bilgiler e-postana da gönderilirdi.</p>
+          <a href="panel.html" class="buton">İşyeri panelinde gör</a>
+          <a href="odeme.html" class="buton-ikincil">Yeni ödeme</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="alt">
+    <div class="kapsayici">
+      <div class="alt-ic">
+        <div>
+          <strong>Vezne Ödeme Hizmetleri</strong>
+          <p>İşletmeler için online tahsilat altyapısı.</p>
+        </div>
+        <ul>
+          <li><a href="fiyatlandirma.html">Fiyatlandırma</a></li>
+          <li><a href="odeme.html">Demo ödeme</a></li>
+          <li><a href="panel.html">İşyeri paneli</a></li>
+          <li><a href="basvuru.html">Başvuru</a></li>
+        </ul>
+        <ul>
+          <li>destek@vezne.example</li>
+          <li>Hafta içi 09.00 - 18.00</li>
+        </ul>
+      </div>
+      <p class="alt-not">Bu site Asrın Tekelioğlu'nun Web Programlama dersi için hazırladığı bir öğrenci projesidir. Vezne gerçek bir şirket değildir ve sitede gerçek ödeme alınmaz.</p>
+    </div>
+  </footer>
+
+  <script src="js/ortak.js"></script>
+  <script src="js/odeme.js"></script>
+</body>
+</html>
